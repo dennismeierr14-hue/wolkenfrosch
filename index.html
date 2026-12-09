@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wolkenfrosch</title>
-<meta name="claude:search" content="Wolkenfrosch ist ein Sprungspiel im Browser: Ein kleiner Frosch mit Schal hüpft zwischen zwei Riesenranken von Plattform zu Plattform immer höher, vom Garten über die Wolken und das Abendrot bis ins Weltall. Mit Anlauf springt er höher, an den Ranken prallt er ab, und Sprünge über mehrere Stockwerke geben Kombo-Punkte, während der Bildschirm immer schneller nach oben zieht. Bunte Comic-Grafik mit Quak-Geräuschen, Steuerung mit Pfeiltasten oder Touch-Tasten. Ein Endlos-Kletterspiel im Arcade-Stil.">
+<meta name="claude:search" content="Wolkenfrosch ist ein Sprungspiel im Browser: Ein kleiner Frosch mit Schal hüpft zwischen zwei Riesenranken von Plattform zu Plattform immer höher, vom Garten über die Wolken und das Abendrot bis ins Weltall. Mit Anlauf springt er höher, an den Ranken prallt er ab, und Sprünge über mehrere Stockwerke geben Kombo-Punkte, während der Bildschirm immer schneller nach oben zieht. Bunte Comic-Grafik mit Quak-Geräuschen, Steuerung mit Pfeiltasten oder am Handy durch Wischen und Loslassen. Ein Endlos-Kletterspiel im Arcade-Stil.">
 <meta name="theme-color" content="#14532a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,9 +25,9 @@
    LAYOUT laptop: score strip over a 2:3 screen, key help below; phone: strip, screen, three touch buttons */
 :root{color-scheme:dark;--cream:#fff6dc;--coral:#ff6b4a;--coral2:#c2462f;--sun:#ffd23f;--deep:#0f3d1f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overscroll-behavior:none}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:none}
 body{background:radial-gradient(120% 80% at 50% 0,#2f9a52,#14532a 75%);color:var(--cream);font:16px/1.4 'Baloo 2',system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.console{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:700px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.console{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;max-width:700px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .hud{width:var(--w,100%);display:flex;align-items:center;gap:10px}
 h1{margin:0;flex:1;font-size:clamp(24px,5vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
 .stats{display:flex;gap:6px}
@@ -48,17 +48,13 @@ h1{margin:0;flex:1;font-size:clamp(24px,5vw,34px);line-height:1.05;font-weight:8
 .card small{display:block;margin-top:12px;font-size:13px;line-height:1.35;color:#3d6b48}
 .go{font:800 19px 'Baloo 2',system-ui,sans-serif;background:var(--coral);color:#fff;border:0;border-radius:14px;min-height:48px;padding:6px 28px;box-shadow:0 4px 0 var(--coral2);cursor:pointer}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--coral2)}
-.go:focus-visible,#mute:focus-visible,.pad button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.pad{display:none;width:var(--w,100%);grid-template-columns:1fr 1fr 1.5fr;gap:10px;touch-action:none}
-.pad button{height:68px;border:0;border-radius:18px;background:var(--deep);color:var(--cream);font:800 18px 'Baloo 2',system-ui,sans-serif;box-shadow:0 5px 0 #08250f;touch-action:none;-webkit-touch-callout:none;display:grid;place-items:center}
-.pad button svg{width:30px;height:30px}
-.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #08250f}
-.pad #bj{background:var(--coral);box-shadow:0 5px 0 var(--coral2)}
-.pad #bj.on{box-shadow:0 1px 0 var(--coral2)}
+.go:focus-visible,#mute:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.swipe{display:none;flex:1;min-height:90px;width:var(--w,100%);border:2px dashed rgba(255,246,220,.35);border-radius:18px;align-items:center;justify-content:center;gap:12px;padding:8px 14px;text-align:center;font-size:15px;line-height:1.3;color:rgba(255,246,220,.88);-webkit-touch-callout:none}
+.swipe svg{width:26px;height:26px;flex:none;opacity:.8}
 .help{width:var(--w,100%);margin:0;font-size:14px;text-align:center;opacity:.9}
 kbd{font:700 13px 'Baloo 2',system-ui,sans-serif;background:rgba(0,0,0,.28);border-radius:6px;padding:1px 6px}
 .t{display:none}
-@media (pointer:coarse){.pad{display:grid}.help{display:none}.k{display:none}.t{display:block}}
+@media (pointer:coarse){.swipe{display:flex}.help{display:none}.k{display:none}.t{display:block}}
 @media (max-width:440px){.stat{min-width:0;padding:3px 7px 1px}.stat b{font-size:17px}h1{font-size:22px}.hud{gap:6px}}
 </style>
 </head>
@@ -81,15 +77,11 @@ kbd{font:700 13px 'Baloo 2',system-ui,sans-serif;background:rgba(0,0,0,.28);bord
         <p id="ovp">Lauf an, dann springst du höher. Überspringe mehrere Stockwerke am Stück für Kombo-Punkte. Und bleib oben: Der Himmel zieht immer schneller davon.</p>
         <button class="go" id="go">Los geht's</button>
         <small class="k">Pfeiltasten oder A und D laufen, Leertaste springt, P pausiert, M schaltet den Ton.</small>
-        <small class="t">Unten links und rechts laufen, die rote Taste springt.</small>
+        <small class="t">Finger auflegen und zur Seite ziehen: Der Frosch läuft. Loslassen: Er springt. Kurz tippen springt auf der Stelle.</small>
       </div>
     </div>
   </div>
-  <div class="pad" id="pad">
-    <button id="bl" aria-label="Nach links"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 4 6 12l10 8z"/></svg></button>
-    <button id="br" aria-label="Nach rechts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 4 10 8-10 8z"/></svg></button>
-    <button id="bj">Springen</button>
-  </div>
+  <div class="swipe" id="swipe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 5 3 12l7 7z"/></svg><span>Hier oder im Bild wischen zum Laufen, loslassen zum Springen</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="m14 5 7 7-7 7z"/></svg></div>
   <p class="help" id="help"><kbd>←</kbd> <kbd>→</kbd> laufen, <kbd>Leertaste</kbd> springen, an den Ranken prallst du ab.</p>
 </main>
 <script>
@@ -112,6 +104,7 @@ const PL=[
   {base:'#6a2fe0',top:'#c7a5ff'}];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const key={l:false,r:false,j:false};
+const touch={id:null,x0:0,y0:0,x:0,y:0,play:false};
 let scale=1,muted=false,hi=0,actx=null,G,P,shown='';
 const rand=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -208,12 +201,21 @@ function land(p){
   P.rot=0;P.big=false;P.sq=1;burst(P.x,P.y,5,'dust');
   if(!G.scrolling&&G.floor>=5){G.scrolling=true;G.speed=0.6}
 }
+function axis(){
+  let a=(key.r?1:0)-(key.l?1:0);
+  if(touch.id!==null&&touch.play){const d=touch.x-touch.x0;if(Math.abs(d)>8)a=clamp((d-Math.sign(d)*8)/55,-1,1)}
+  return a;
+}
 function step(){
   G.t++;
-  const push=d=>P.vx*d<0?(P.ground?1.6:0.9):(P.ground?ACC:AIR);
-  if(key.l){P.vx-=push(-1);P.face=-1}
-  if(key.r){P.vx+=push(1);P.face=1}
-  if(!key.l&&!key.r&&P.ground)P.vx*=FRI;
+  const ax=axis();
+  if(ax){
+    const sg=Math.sign(ax),want=Math.abs(ax)*MAXV;
+    if(P.vx*sg<0)P.vx+=sg*(P.ground?1.6:0.9);
+    else if(Math.abs(P.vx)<want)P.vx=sg*Math.min(want,Math.abs(P.vx)+(P.ground?ACC:AIR));
+    else if(P.ground)P.vx=sg*(want+(Math.abs(P.vx)-want)*0.9);
+    P.face=sg;
+  }else if(P.ground)P.vx*=FRI;
   P.vx=clamp(P.vx,-MAXV,MAXV);
   if(Math.abs(P.vx)<0.05)P.vx=0;
   if(G.jb>0)G.jb--;
@@ -413,6 +415,12 @@ function render(t){
     rr(LW-WALL-98,40,80,7,3.5);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();
     rr(LW-WALL-98,40,Math.max(4,80*(G.lvl<8?G.lvlT/LVL_T:1)),7,3.5);ctx.fillStyle='#ff6b4a';ctx.fill();
   }
+  if(touch.id!==null&&touch.play&&G.state==='play'){
+    const r=cv.getBoundingClientRect(),k=LW/r.width,x0=(touch.x0-r.left)*k,y0=(touch.y0-r.top)*k;
+    const off=clamp(touch.x-touch.x0,-63,63)*k;
+    ctx.globalAlpha=0.5;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x0,y0,40,0,Math.PI*2);ctx.stroke();
+    E(x0+off,y0,17,17,'#ffffff');ctx.globalAlpha=1;
+  }
   if(G.ban){
     ctx.globalAlpha=Math.min(1,G.ban.l/25);
     label(G.ban.a,LW/2,LH*0.3,44,'#ffffff');
@@ -425,9 +433,9 @@ function render(t){
 function showOv(h,p,btn){$('ovt').textContent=h;$('ovp').textContent=p;$('go').textContent=btn;ov.hidden=false}
 function hideOv(){ov.hidden=true;if(document.activeElement)document.activeElement.blur()}
 function begin(){reset();G.state='play';audio();sfx('start');hideOv();shown='';hud()}
-function pause(){if(G.state!=='play')return;G.state='pause';key.l=key.r=key.j=false;showOv('Pause','Der Frosch wartet auf dich.','Weiter')}
+function pause(){if(G.state!=='play')return;G.state='pause';key.l=key.r=key.j=false;touch.id=null;showOv('Pause','Der Frosch wartet auf dich.','Weiter')}
 function resume(){G.state='play';audio();hideOv()}
-function act(){if(G.state==='pause')resume();else if(performance.now()-G.over>700)begin()}
+function act(){if(G.state==='play')return;if(G.state==='pause')resume();else if(performance.now()-G.over>700)begin()}
 function gameOver(){
   if(G.cj)endCombo();
   G.state='over';G.over=performance.now();
@@ -437,10 +445,11 @@ function gameOver(){
   showOv(rec?'Neuer Rekord!':'Abgestürzt!','Stock '+G.floor+', '+sc+' Punkte. Größte Kombo: '+G.bestC+' Stockwerke.','Nochmal');
 }
 function fit(){
-  const con=$('con'),cs=getComputedStyle(con),pad=$('pad'),help=$('help');
-  const vis=[pad,help].filter(e=>e.offsetParent);
+  const con=$('con'),cs=getComputedStyle(con),help=$('help'),sw=$('swipe');
   const gap=parseFloat(cs.rowGap)||12;
-  const used=$('hud').offsetHeight+vis.reduce((s,e)=>s+e.offsetHeight,0)+gap*(vis.length+1)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+12+8;
+  let used=$('hud').offsetHeight+gap+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+12+8;
+  if(help.offsetParent)used+=help.offsetHeight+gap;
+  if(sw.offsetParent)used+=90+gap;
   const availH=Math.max(300,innerHeight-used);
   const availW=con.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-16;
   const w=Math.floor(Math.min(availW,availH*2/3,600));
@@ -473,12 +482,23 @@ addEventListener('blur',()=>{key.l=key.r=key.j=false;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 $('go').addEventListener('click',act);
 $('mute').addEventListener('click',()=>setMute(!muted));
-for(const [id,k] of [['bl','l'],['br','r'],['bj','j']]){
-  const b=$(id);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();audio();b.classList.add('on');if(k==='j'&&G.state!=='play'){act();return}key[k]=true;if(k==='j')G.jb=10});
-  for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{key[k]=false;b.classList.remove('on')});
-  b.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||(e.target.closest&&e.target.closest('button')))return;
+  e.preventDefault();audio();
+  if(touch.id!==null)return;
+  touch.id=e.pointerId;touch.x0=touch.x=e.clientX;touch.y0=touch.y=e.clientY;touch.play=G.state==='play';
+},{passive:false});
+addEventListener('pointermove',e=>{if(e.pointerId===touch.id){touch.x=e.clientX;touch.y=e.clientY}});
+function lift(e){
+  if(e.pointerId!==touch.id)return;
+  const was=touch.play;touch.id=null;
+  if(e.type==='pointercancel')return;
+  if(G.state==='play'){if(was)G.jb=10}
+  else act();
 }
+addEventListener('pointerup',lift);
+addEventListener('pointercancel',lift);
+addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse')e.preventDefault()});
 const RO=new ResizeObserver(fit);RO.observe(document.body);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 
